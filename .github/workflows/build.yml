@@ -1,4 +1,5 @@
-name: Build Creamiola Mod
+
+name: Build notte e giorno
 
 on:
   workflow_dispatch:
@@ -25,5 +26,5 @@ jobs:
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
-          name: creamiola-mod-jar
+          name: notte-e-giorno-jar
           path: build/libs/*.jar
