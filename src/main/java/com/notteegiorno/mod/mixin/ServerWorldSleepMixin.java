@@ -25,7 +25,7 @@ public abstract class ServerWorldSleepMixin {
     @Unique
     private long notteegiorno$targetDayTime = 0L;
 
-    @Inject(method = "wakeSleepingPlayers", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "wakeSleepingPlayers()V", at = @At("HEAD"), cancellable = true, require = 0)
     private void notteegiorno$smoothWake(CallbackInfo ci) {
         ServerWorld world = (ServerWorld) (Object) this;
         long currentDayTime = world.getTimeOfDay() % 24000L;
@@ -38,7 +38,11 @@ public abstract class ServerWorldSleepMixin {
         }
     }
 
-    @Inject(method = "tick", at = @At("TAIL"))
+    @Inject(
+        method = "tick(Ljava/util/function/BooleanSupplier;)V",
+        at = @At("TAIL"),
+        require = 0
+    )
     private void notteegiorno$tickTransition(BooleanSupplier shouldKeepTicking, CallbackInfo ci) {
         if (!this.notteegiorno$transitionActive) {
             return;
@@ -55,3 +59,4 @@ public abstract class ServerWorldSleepMixin {
         }
     }
 }
+            
