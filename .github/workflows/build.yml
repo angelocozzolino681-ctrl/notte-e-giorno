@@ -22,10 +22,12 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.9.4'
+          cache-disabled: true
 
       - name: Build with Gradle
-        run: gradle build --no-daemon
-
+        run: |
+          rm -rf ~/.gradle/caches/fabric-loom
+          gradle build --no-daemon
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
