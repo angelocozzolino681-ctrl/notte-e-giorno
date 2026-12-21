@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "notteegiorno",
+  "version": "1.0.0",
+  "name": "Notte e Giorno",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.notteegiorno.mod.NotteEGiornoMod"
+    ],
+    "client": [
+      "com.notteegiorno.mod.NotteEGiornoClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.11",
+    "fabric-api": "*"
+  }
+}
