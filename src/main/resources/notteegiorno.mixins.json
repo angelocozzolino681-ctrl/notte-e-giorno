@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "com.notteegiorno.mod.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ServerWorldSleepMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
